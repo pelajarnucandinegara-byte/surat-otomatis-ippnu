@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surat Otomatis IPPNU</title>
+<style>
+body{font-family:Arial;background:#f5f5f5;padding:15px}
+.box{max-width:700px;margin:auto;background:white;padding:20px;border-radius:12px}
+h2{text-align:center;color:#087443}
+label{display:block;margin-top:12px}
+input,textarea,select{width:100%;padding:12px;margin-top:5px;box-sizing:border-box}
+button{padding:12px;background:#087443;color:white;border:0;border-radius:6px;margin-top:15px;width:100%}
+.surat{border:1px solid #ddd;padding:20px;margin-top:20px;white-space:pre-wrap}
+@media print{body{background:white}.box>*:not(.surat){display:none}.surat{border:0}}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>IPPNU<br>FORM SURAT OTOMATIS</h2>
+
+<label>Nama Organisasi</label>
+<input id="org" value="PIMPINAN RANTING IPPNU">
+
+<label>Nomor Surat</label>
+<input id="nomor" placeholder="Contoh: 001/PR-IPPNU/XII/2026">
+
+<label>Perihal</label>
+<input id="hal" placeholder="Perihal surat">
+
+<label>Tujuan Surat</label>
+<input id="tujuan" placeholder="Kepada Yth.">
+
+<label>Isi Surat</label>
+<textarea id="isi" rows="8" placeholder="Tuliskan isi surat..."></textarea>
+
+<label>Nama Ketua</label>
+<input id="ketua" placeholder="Nama Ketua">
+
+<label>Nama Sekretaris</label>
+<input id="sekretaris" placeholder="Nama Sekretaris">
+
+<button onclick="buat()">Buat Surat</button>
+<button onclick="window.print()">Cetak / Simpan PDF</button>
+
+<div class="surat" id="hasil">
+Surat akan tampil di sini.
+</div>
+</div>
+
+<script>
+function buat(){
+let org=document.getElementById('org').value;
+let nomor=document.getElementById('nomor').value;
+let hal=document.getElementById('hal').value;
+let tujuan=document.getElementById('tujuan').value;
+let isi=document.getElementById('isi').value;
+let ketua=document.getElementById('ketua').value;
+let sekretaris=document.getElementById('sekretaris').value;
+
+document.getElementById('hasil').innerText=
+org+"\n\nNomor: "+nomor+"\nPerihal: "+hal+
+"\n\n"+tujuan+"\n\nAssalamu'alaikum Wr. Wb.\n\n"+
+isi+"\n\nWassalamu'alaikum Wr. Wb.\n\n"+
+"Ketua,\t\tSekretaris,\n\n\n"+ketua+"\t\t"+sekretaris;
+}
+</script>
+</body>
+</html>
